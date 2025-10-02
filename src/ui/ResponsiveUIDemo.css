@@ -22,7 +22,6 @@
   margin: 0 0 15px 0;
   background: linear-gradient(45deg, #ffeb3b, #ffc107);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
   font-weight: 700;
 }
@@ -704,7 +703,7 @@
   
   .demo-header h1 {
     background: #000;
-    -webkit-text-fill-color: #000;
+    -webkit-background-clip: text;
     background-clip: text;
   }
   

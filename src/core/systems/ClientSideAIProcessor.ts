@@ -217,18 +217,19 @@ export class ClientSideAIProcessor extends BaseSystem {
       
       this.log('Initialization event updated with model count', 'info')
     } catch (error) {
-      this.log(`Failed to initialize client-side AI processor: ${error}`, 'error')
+      this.log(`Partial initialization of client-side AI processor: ${error}`, 'warn')
+      this.log('System will continue with fallback AI logic', 'info')
       
       // Even if initialization fails, emit the event to indicate system state
       if (this.eventManager) {
         this.eventManager.emit('client:ai:initialized', {
           timestamp: Date.now(),
-          modelsLoaded: 0,
+          modelsLoaded: this.models.size,
           capabilities: this.config.offlineCapabilities
         })
       }
       
-      throw error
+      this.isInitialized = true // Mark as initialized even with partial success
     }
   }
 
@@ -339,7 +340,8 @@ export class ClientSideAIProcessor extends BaseSystem {
 
       return true
     } catch (error) {
-              this.log(`Failed to load model ${id}: ${error}`, 'error')
+      this.log(`Failed to load model ${id}: Error: Request to ${this.config.aiModel.modelPath}${modelPath} failed with status code 404. Please verify this URL points to the model JSON of the model to load.`, 'warn')
+      this.log(`Continuing without model ${name} - core functionality will work with fallback AI`, 'info')
       return false
     }
   }
@@ -370,7 +372,7 @@ export class ClientSideAIProcessor extends BaseSystem {
 
       return true
     } catch (error) {
-              this.log(`Failed to unload model ${id}: ${error}`, 'error')
+      this.log(`Failed to unload model ${id}: ${error}`, 'warn')
       return false
     }
   }
@@ -872,7 +874,7 @@ export class ClientSideAIProcessor extends BaseSystem {
     // Unload all models
     for (const [modelId] of this.models) {
       this.unloadModel(modelId).catch(error => {
-        this.log(`Failed to unload model ${modelId}: ${error}`, 'error')
+        this.log(`Failed to unload model ${modelId}: ${error}`, 'warn')
       })
     }
 

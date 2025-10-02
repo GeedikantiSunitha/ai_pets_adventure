@@ -1,0 +1,374 @@
+.world-quest-navigator {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.world-quest-navigator--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 1.125rem;
+}
+
+/* Navigator Track */
+.navigator-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.navigator-item {
+  flex: 0 0 100%;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Navigation Arrows */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.nav-arrow--left {
+  left: 1rem;
+}
+
+.nav-arrow--right {
+  right: 1rem;
+}
+
+/* Indicators */
+.navigator-indicators {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.indicator-dot.active {
+  background: #667eea;
+  width: 32px;
+  border-radius: 6px;
+}
+
+.indicator-dot:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Counter */
+.navigator-counter {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* Swipe Hint */
+.swipe-hint {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  animation: fadeInOut 3s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* World Card */
+.world-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.world-card.locked {
+  opacity: 0.6;
+  filter: grayscale(50%);
+}
+
+.world-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.world-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 1rem 0;
+}
+
+.world-description {
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.world-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.difficulty-badge,
+.progress-badge,
+.locked-badge,
+.status-badge,
+.quest-type {
+  padding: 0.375rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+}
+
+.progress-badge {
+  background: #667eea;
+}
+
+.locked-badge {
+  background: #6b7280;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Quest Card */
+.quest-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  max-width: 500px;
+  width: 100%;
+}
+
+.quest-card--locked {
+  opacity: 0.6;
+  filter: grayscale(50%);
+}
+
+.quest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quest-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+}
+
+.quest-description {
+  color: #6b7280;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.quest-meta {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.quest-rewards {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.reward-item {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .world-quest-navigator {
+    height: 500px;
+  }
+  
+  .navigator-item {
+    padding: 1rem;
+  }
+  
+  .world-card,
+  .quest-card {
+    padding: 1.5rem;
+  }
+  
+  .world-icon {
+    font-size: 4rem;
+  }
+  
+  .world-name {
+    font-size: 1.75rem;
+  }
+  
+  .quest-title {
+    font-size: 1.25rem;
+  }
+  
+  .nav-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+  
+  .nav-arrow--left {
+    left: 0.5rem;
+  }
+  
+  .nav-arrow--right {
+    right: 0.5rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .world-quest-navigator {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  }
+  
+  .world-card,
+  .quest-card {
+    background: #1f2937;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  
+  .world-name,
+  .quest-title {
+    color: #f9fafb;
+  }
+  
+  .world-description,
+  .quest-description {
+    color: #d1d5db;
+  }
+  
+  .progress-bar {
+    background: #374151;
+  }
+  
+  .quest-rewards {
+    background: #111827;
+  }
+  
+  .reward-item {
+    color: #d1d5db;
+  }
+  
+  .nav-arrow {
+    background: rgba(31, 41, 55, 0.9);
+    color: #a78bfa;
+  }
+  
+  .nav-arrow:hover:not(:disabled) {
+    background: #1f2937;
+  }
+}
+

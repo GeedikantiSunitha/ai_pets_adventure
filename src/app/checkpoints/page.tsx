@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { CheckpointSystem, CheckpointData, CheckpointSummary } from '../../worlds/CheckpointSystem'
+import { CollapsibleSection, ProgressiveDisclosure, ShowMore } from '@/ui/components'
 
 export default function CheckpointsPage() {
   const [checkpointSystem, setCheckpointSystem] = useState<CheckpointSystem | null>(null)
@@ -354,44 +355,42 @@ export default function CheckpointsPage() {
         </a>
       </div>
 
-      {/* System Statistics */}
+      {/* System Statistics - Collapsible */}
       {stats && (
-        <div style={{ 
-          backgroundColor: '#16213e', 
-          padding: '20px', 
-          borderRadius: '8px',
-          marginBottom: '20px',
-          border: '1px solid #0f3460'
-        }}>
-          <h3>📊 System Statistics</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
-            <div>
-              <p><strong>Total Checkpoints:</strong> {stats.total}</p>
-              <p><strong>Total Play Time:</strong> {Math.floor(stats.totalPlayTime / 60000)}m</p>
-            </div>
-            <div>
-              <p><strong>Average Level:</strong> {stats.averageLevel}</p>
-              <p><strong>Total Points:</strong> {stats.totalPoints.toLocaleString()}</p>
-            </div>
-            {stats.mostRecent && (
+        <div style={{ marginBottom: '20px' }}>
+          <CollapsibleSection 
+            title="📊 System Statistics" 
+            badge={stats.total > 0 ? stats.total.toString() : undefined}
+            defaultOpen={true}
+          >
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
               <div>
-                <p><strong>Most Recent:</strong> {stats.mostRecent.name}</p>
-                <p><strong>Level:</strong> {stats.mostRecent.playerLevel}</p>
+                <p><strong>Total Checkpoints:</strong> {stats.total}</p>
+                <p><strong>Total Play Time:</strong> {Math.floor(stats.totalPlayTime / 60000)}m</p>
               </div>
-            )}
-          </div>
+              <div>
+                <p><strong>Average Level:</strong> {stats.averageLevel}</p>
+                <p><strong>Total Points:</strong> {stats.totalPoints.toLocaleString()}</p>
+              </div>
+              {stats.mostRecent && (
+                <div>
+                  <p><strong>Most Recent:</strong> {stats.mostRecent.name}</p>
+                  <p><strong>Level:</strong> {stats.mostRecent.playerLevel}</p>
+                </div>
+              )}
+            </div>
+          </CollapsibleSection>
         </div>
       )}
 
-      {/* Current Game State Form */}
-      <div style={{ 
-        backgroundColor: '#16213e', 
-        padding: '20px', 
-        borderRadius: '8px',
-        marginBottom: '20px',
-        border: '1px solid #0f3460'
-      }}>
-        <h3>🎮 Current Game State</h3>
+      {/* Current Game State Form - Collapsible */}
+      <div style={{ marginBottom: '20px' }}>
+        <CollapsibleSection title="🎮 Current Game State" defaultOpen={false}>
+          <div style={{ 
+            backgroundColor: '#16213e', 
+            padding: '15px', 
+            borderRadius: '8px'
+          }}>
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
           {/* Player Data */}
@@ -517,6 +516,8 @@ export default function CheckpointsPage() {
             🔄 Reset State
           </button>
         </div>
+          </div>
+        </CollapsibleSection>
       </div>
 
       {/* Checkpoint Management */}
@@ -693,47 +694,47 @@ export default function CheckpointsPage() {
         )}
       </div>
 
-      {/* System Logs */}
-      <div style={{ 
-        backgroundColor: '#16213e', 
-        padding: '20px', 
-        borderRadius: '8px',
-        border: '1px solid #0f3460'
-      }}>
-        <h3>📝 System Logs</h3>
-        <div style={{ 
-          backgroundColor: '#0f3460', 
-          padding: '15px', 
-          borderRadius: '4px',
-          maxHeight: '300px',
-          overflowY: 'auto',
-          fontFamily: 'monospace',
-          fontSize: '12px'
-        }}>
-          {logs.length === 0 ? (
-            <p style={{ color: '#888', textAlign: 'center' }}>No logs yet. Start using the system to see activity.</p>
-          ) : (
-            logs.map((log, index) => (
-              <div key={index} style={{ marginBottom: '5px', color: '#ddd' }}>
-                {log}
-              </div>
-            ))
-          )}
-        </div>
-        <button
-          onClick={() => setLogs([])}
-          style={{
-            marginTop: '10px',
-            padding: '8px 16px',
-            backgroundColor: '#666',
-            color: 'white',
-            border: 'none',
-            borderRadius: '4px',
-            cursor: 'pointer'
-          }}
+      {/* System Logs - Collapsible */}
+      <div>
+        <CollapsibleSection 
+          title="📝 System Logs" 
+          badge={logs.length > 0 ? logs.length.toString() : undefined}
+          defaultOpen={false}
         >
-          🗑️ Clear Logs
-        </button>
+          <div style={{ 
+            backgroundColor: '#0f3460', 
+            padding: '15px', 
+            borderRadius: '4px',
+            maxHeight: '300px',
+            overflowY: 'auto',
+            fontFamily: 'monospace',
+            fontSize: '12px'
+          }}>
+            {logs.length === 0 ? (
+              <p style={{ color: '#888', textAlign: 'center' }}>No logs yet. Start using the system to see activity.</p>
+            ) : (
+              logs.map((log, index) => (
+                <div key={index} style={{ marginBottom: '5px', color: '#ddd' }}>
+                  {log}
+                </div>
+              ))
+            )}
+          </div>
+          <button
+            onClick={() => setLogs([])}
+            style={{
+              marginTop: '10px',
+              padding: '8px 16px',
+              backgroundColor: '#666',
+              color: 'white',
+              border: 'none',
+              borderRadius: '4px',
+              cursor: 'pointer'
+            }}
+          >
+            🗑️ Clear Logs
+          </button>
+        </CollapsibleSection>
       </div>
     </div>
   )

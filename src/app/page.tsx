@@ -1,13 +1,20 @@
 'use client'
 
+import { useNavigation } from '@/ui/useNavigation'
+
 export default function HomePage() {
+  const navigation = useNavigation()
+
   return (
     <div style={{
       margin: 0,
       padding: '20px',
+      paddingBottom: '80px', // Space for bottom nav
       fontFamily: 'Arial, sans-serif',
       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       minHeight: '100vh',
+      height: '100vh',
+      overflowY: 'auto',
       color: 'white',
       textAlign: 'center'
     }}>
@@ -72,33 +79,127 @@ export default function HomePage() {
         </div>
         
         <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-          <a 
-            href="/checkpoints" 
+          <button 
+            onClick={() => navigation.navigate('/home')}
             style={{
               background: 'rgba(255,255,255,0.2)',
               color: 'white',
               padding: '0.75rem 1.5rem',
               borderRadius: '8px',
-              textDecoration: 'none',
-              border: '1px solid rgba(255,255,255,0.3)'
+              border: '1px solid rgba(255,255,255,0.3)',
+              cursor: 'pointer',
+              fontSize: '1rem'
+            }}
+          >
+            🗺️ Home Base Hub
+          </button>
+          
+          <button 
+            onClick={() => navigation.navigate('/components')}
+            style={{
+              background: 'rgba(255,255,255,0.2)',
+              color: 'white',
+              padding: '0.75rem 1.5rem',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              cursor: 'pointer',
+              fontSize: '1rem'
+            }}
+          >
+            🎨 Component Library
+          </button>
+          
+          <button 
+            onClick={() => navigation.navigate('/checkpoints')}
+            style={{
+              background: 'rgba(255,255,255,0.2)',
+              color: 'white',
+              padding: '0.75rem 1.5rem',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              cursor: 'pointer',
+              fontSize: '1rem'
             }}
           >
             🎯 Checkpoint System
-          </a>
+          </button>
           
-          <a 
-            href="/test-rewards" 
+          <button 
+            onClick={() => navigation.navigate('/test-rewards')}
             style={{
               background: 'rgba(255,255,255,0.2)',
               color: 'white',
               padding: '0.75rem 1.5rem',
               borderRadius: '8px',
-              textDecoration: 'none',
-              border: '1px solid rgba(255,255,255,0.3)'
+              border: '1px solid rgba(255,255,255,0.3)',
+              cursor: 'pointer',
+              fontSize: '1rem'
             }}
           >
             💰 Reward Calculator
-          </a>
+          </button>
+        </div>
+      </div>
+
+      {/* Gesture Navigation Info */}
+      <div style={{
+        marginTop: '3rem',
+        background: 'rgba(255,255,255,0.15)',
+        padding: '2rem',
+        borderRadius: '1rem'
+      }}>
+        <h2 style={{ color: '#FFD700', marginBottom: '1rem' }}>📱 Gesture Navigation</h2>
+        <p style={{ fontSize: '1rem', marginBottom: '1rem' }}>
+          ✨ New! Swipe left or right to navigate between screens
+        </p>
+        
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'center', 
+          gap: '2rem', 
+          flexWrap: 'wrap',
+          marginTop: '1.5rem'
+        }}>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>👈</div>
+            <p style={{ fontSize: '0.9rem', margin: 0 }}>Swipe Right</p>
+            <p style={{ fontSize: '0.8rem', opacity: 0.8, margin: 0 }}>Previous Screen</p>
+          </div>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>👉</div>
+            <p style={{ fontSize: '0.9rem', margin: 0 }}>Swipe Left</p>
+            <p style={{ fontSize: '0.8rem', opacity: 0.8, margin: 0 }}>Next Screen</p>
+          </div>
+        </div>
+
+        <div style={{ 
+          marginTop: '1.5rem', 
+          padding: '1rem', 
+          background: 'rgba(255,255,255,0.1)', 
+          borderRadius: '0.5rem',
+          fontSize: '0.9rem'
+        }}>
+          <p style={{ margin: '0.5rem 0' }}>✅ Touch-friendly navigation</p>
+          <p style={{ margin: '0.5rem 0' }}>✅ Visual swipe feedback</p>
+          <p style={{ margin: '0.5rem 0' }}>✅ Bottom navigation bar</p>
+          <p style={{ margin: '0.5rem 0' }}>✅ Smooth transitions</p>
+        </div>
+
+        {/* Navigation Status */}
+        <div style={{
+          marginTop: '1.5rem',
+          padding: '1rem',
+          background: 'rgba(0,0,0,0.2)',
+          borderRadius: '0.5rem',
+          fontSize: '0.85rem',
+          textAlign: 'left'
+        }}>
+          <p><strong>Current Page:</strong> {navigation.currentRoute}</p>
+          <p><strong>Can Navigate Previous:</strong> {navigation.canNavigatePrevious() ? '✅ Yes' : '❌ No'}</p>
+          <p><strong>Can Navigate Next:</strong> {navigation.canNavigateNext() ? '✅ Yes' : '❌ No'}</p>
+          {navigation.getNextRoute() && (
+            <p><strong>Next Page:</strong> {navigation.getNextRoute()?.name} {navigation.getNextRoute()?.icon}</p>
+          )}
         </div>
       </div>
     </div>

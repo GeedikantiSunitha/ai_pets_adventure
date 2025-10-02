@@ -1,0 +1,462 @@
+.quest-selection {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  padding-bottom: 100px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.quest-selection__header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.quest-selection__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+}
+
+.quest-selection__subtitle {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+}
+
+/* View Toggle */
+.view-toggle {
+  display: inline-flex;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.25rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-btn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: #111827;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* World Map View */
+.world-map-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.world-map-section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* World Details Card */
+.world-details-card {
+  margin-bottom: 2rem;
+}
+
+.world-full-description {
+  font-size: 1rem;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.world-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #111827;
+}
+
+.world-progress-bar {
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.world-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+/* World Quests Section */
+.world-quests-section {
+  margin-top: 2rem;
+}
+
+/* Quest List View */
+.quest-list-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.quest-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.quest-list-item {
+  transition: all 0.2s ease;
+}
+
+.quest-list-item.selected {
+  border: 2px solid #667eea;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.quest-list-item.locked {
+  opacity: 0.6;
+  filter: grayscale(50%);
+  cursor: not-allowed;
+}
+
+.quest-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.quest-list-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+}
+
+.quest-list-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.quest-list-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+}
+
+.quest-list-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.difficulty-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.quest-list-progress {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #10b981;
+}
+
+/* Quest Details Panel */
+.quest-details-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 2rem;
+  width: 400px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  z-index: 100;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.quest-details-card {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+}
+
+.quest-detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.quest-detail-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.75rem 0;
+}
+
+.quest-detail-section p {
+  font-size: 0.95rem;
+  color: #374151;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.info-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.info-value {
+  font-weight: 600;
+  color: #111827;
+}
+
+.rewards-display {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.reward-icon {
+  font-size: 1.5rem;
+}
+
+.reward-text {
+  font-weight: 600;
+  color: #374151;
+}
+
+.objectives-list,
+.requirements-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.objective-item,
+.requirement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.req-icon {
+  font-size: 1.25rem;
+}
+
+.quest-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .quest-selection {
+    padding: 1rem;
+    padding-bottom: 80px;
+  }
+  
+  .quest-selection__title {
+    font-size: 2rem;
+  }
+  
+  .quest-list-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .quest-details-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 20px 20px 0 0;
+    animation: slideInUp 0.3s ease-out;
+  }
+  
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .view-toggle {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .toggle-btn {
+    width: 100%;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .quest-selection {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  }
+  
+  .quest-selection__title {
+    color: #f9fafb;
+  }
+  
+  .quest-selection__subtitle {
+    color: #d1d5db;
+  }
+  
+  .view-toggle {
+    background: #1f2937;
+  }
+  
+  .toggle-btn {
+    color: #d1d5db;
+  }
+  
+  .toggle-btn:hover {
+    color: #f9fafb;
+  }
+  
+  .section-title {
+    color: #f9fafb;
+  }
+  
+  .world-full-description,
+  .quest-detail-section p {
+    color: #d1d5db;
+  }
+  
+  .stat-label,
+  .info-label {
+    color: #9ca3af;
+  }
+  
+  .stat-value,
+  .info-value,
+  .quest-detail-section h3 {
+    color: #f9fafb;
+  }
+  
+  .quest-list-title {
+    color: #f9fafb;
+  }
+  
+  .quest-list-description {
+    color: #d1d5db;
+  }
+  
+  .reward-item,
+  .objective-item,
+  .requirement-item {
+    background: #111827;
+  }
+  
+  .reward-text {
+    color: #d1d5db;
+  }
+  
+  .world-progress-bar {
+    background: #374151;
+  }
+}
+

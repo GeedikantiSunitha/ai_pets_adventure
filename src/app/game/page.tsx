@@ -6,6 +6,7 @@ import { MultiModalAISystem } from '@/core/systems/MultiModalAISystem'
 import { PetAISystem } from '@/core/systems/PetAISystem'
 import { ClientSideAIProcessor } from '@/core/systems/ClientSideAIProcessor'
 import { EventManager } from '@/core/EventManager'
+import { CollapsibleSection, ProgressiveDisclosure } from '@/ui/components'
 
 export default function GamePage() {
   const [gameState, setGameState] = useState<'loading' | 'ready' | 'playing' | 'paused'>('loading')
@@ -379,19 +380,18 @@ export default function GamePage() {
 
         {/* Right Panel - AI Controls & Status */}
         <div style={{ flex: 1, padding: '1rem', background: 'rgba(0,0,0,0.2)' }}>
-          {/* AI Systems Status */}
-          <div style={{ marginBottom: '2rem' }}>
-            <h3 style={{ color: '#FFD700', marginBottom: '1rem' }}>🤖 AI Systems Status</h3>
-            
-            <div style={{ marginBottom: '1rem' }}>
-              <div style={{ 
-                background: aiSystems.petAI ? '#4CAF50' : '#f44336',
-                padding: '0.5rem',
-                borderRadius: '5px',
-                marginBottom: '0.5rem'
-              }}>
-                🐾 Pet AI: {aiSystems.petAI ? 'ACTIVE' : 'INACTIVE'}
-              </div>
+          {/* AI Systems Status - Collapsible */}
+          <div style={{ marginBottom: '1.5rem' }}>
+            <CollapsibleSection title="🤖 AI Systems Status" badge="3" defaultOpen={true}>
+              <div style={{ marginBottom: '1rem' }}>
+                <div style={{ 
+                  background: aiSystems.petAI ? '#4CAF50' : '#f44336',
+                  padding: '0.5rem',
+                  borderRadius: '5px',
+                  marginBottom: '0.5rem'
+                }}>
+                  🐾 Pet AI: {aiSystems.petAI ? 'ACTIVE' : 'INACTIVE'}
+                </div>
               
               <div style={{ 
                 background: aiSystems.clientAI ? '#4CAF50' : '#f44336',
@@ -410,6 +410,7 @@ export default function GamePage() {
                 🎭 Multi-Modal AI: {aiSystems.multiModal ? 'ACTIVE' : 'INACTIVE'}
               </div>
             </div>
+            </CollapsibleSection>
           </div>
 
           {/* Voice Recognition */}
@@ -557,44 +558,49 @@ export default function GamePage() {
             </div>
           )}
 
-          {/* Game Logs */}
+          {/* Game Logs - Collapsible */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ color: '#FFD700', margin: 0 }}>📊 Game Logs</h3>
-              <button 
-                onClick={clearLogs}
-                style={{
-                  background: '#f44336',
-                  color: 'white',
-                  border: 'none',
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '3px',
-                  fontSize: '0.8rem',
-                  cursor: 'pointer'
-                }}
-              >
-                Clear
-              </button>
-            </div>
-            
-            <div style={{ 
-              background: 'rgba(0,0,0,0.5)',
-              padding: '0.5rem',
-              borderRadius: '5px',
-              maxHeight: '200px',
-              overflowY: 'auto',
-              fontSize: '0.8rem'
-            }}>
-              {logs.length === 0 ? (
-                <div style={{ opacity: 0.6 }}>No logs yet...</div>
-              ) : (
-                logs.map((log, i) => (
-                  <div key={i} style={{ marginBottom: '0.25rem', wordBreak: 'break-word' }}>
-                    {log}
-                  </div>
-                ))
-              )}
-            </div>
+            <CollapsibleSection 
+              title="📊 Game Logs" 
+              badge={logs.length > 0 ? logs.length.toString() : undefined}
+              defaultOpen={false}
+            >
+              <div style={{ marginBottom: '1rem', textAlign: 'right' }}>
+                <button 
+                  onClick={clearLogs}
+                  style={{
+                    background: '#f44336',
+                    color: 'white',
+                    border: 'none',
+                    padding: '0.25rem 0.5rem',
+                    borderRadius: '3px',
+                    fontSize: '0.8rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  Clear
+                </button>
+              </div>
+              
+              <div style={{ 
+                background: 'rgba(0,0,0,0.5)',
+                padding: '0.5rem',
+                borderRadius: '5px',
+                maxHeight: '200px',
+                overflowY: 'auto',
+                fontSize: '0.8rem'
+              }}>
+                {logs.length === 0 ? (
+                  <div style={{ opacity: 0.6 }}>No logs yet...</div>
+                ) : (
+                  logs.map((log, i) => (
+                    <div key={i} style={{ marginBottom: '0.25rem', wordBreak: 'break-word' }}>
+                      {log}
+                    </div>
+                  ))
+                )}
+              </div>
+            </CollapsibleSection>
           </div>
         </div>
       </div>

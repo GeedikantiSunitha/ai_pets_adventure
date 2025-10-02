@@ -1,0 +1,185 @@
+.ui-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.ui-modal {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+  outline: none;
+}
+
+/* Sizes */
+.ui-modal--small {
+  max-width: 400px;
+  width: 100%;
+}
+
+.ui-modal--medium {
+  max-width: 600px;
+  width: 100%;
+}
+
+.ui-modal--large {
+  max-width: 900px;
+  width: 100%;
+}
+
+.ui-modal--fullscreen {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  width: 100%;
+  height: 100%;
+}
+
+/* Header */
+.ui-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.ui-modal__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.ui-modal__close {
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: #6b7280;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui-modal__close:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.ui-modal__close:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Body */
+.ui-modal__body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* Footer */
+.ui-modal__footer {
+  padding: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ui-modal-overlay {
+    padding: 0;
+  }
+  
+  .ui-modal {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .ui-modal--small,
+  .ui-modal--medium,
+  .ui-modal--large {
+    max-width: 100%;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .ui-modal {
+    background: #1f2937;
+  }
+  
+  .ui-modal__header {
+    border-bottom-color: #374151;
+  }
+  
+  .ui-modal__title {
+    color: #f9fafb;
+  }
+  
+  .ui-modal__close {
+    color: #9ca3af;
+  }
+  
+  .ui-modal__close:hover {
+    background: #374151;
+    color: #f9fafb;
+  }
+  
+  .ui-modal__body {
+    color: #d1d5db;
+  }
+  
+  .ui-modal__footer {
+    border-top-color: #374151;
+  }
+}
+

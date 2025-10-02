@@ -1,0 +1,146 @@
+.ui-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Variants */
+.ui-card--default {
+  border: 1px solid #e5e7eb;
+}
+
+.ui-card--elevated {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.ui-card--outlined {
+  border: 2px solid #667eea;
+}
+
+.ui-card--glass {
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Padding */
+.ui-card--padding-none {
+  padding: 0;
+}
+
+.ui-card--padding-small {
+  padding: 0.75rem;
+}
+
+.ui-card--padding-medium {
+  padding: 1.5rem;
+}
+
+.ui-card--padding-large {
+  padding: 2rem;
+}
+
+/* Hover Effects */
+.ui-card--hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.15);
+}
+
+.ui-card--clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-card--clickable:active {
+  transform: scale(0.98);
+}
+
+/* Card Header */
+.ui-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ui-card__header-content {
+  flex: 1;
+}
+
+.ui-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.25rem 0;
+}
+
+.ui-card__subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.ui-card__action {
+  flex-shrink: 0;
+}
+
+/* Card Body */
+.ui-card__body {
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* Card Footer */
+.ui-card__footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ui-card--padding-large {
+    padding: 1.25rem;
+  }
+  
+  .ui-card__title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .ui-card {
+    background: #1f2937;
+  }
+  
+  .ui-card--default {
+    border-color: #374151;
+  }
+  
+  .ui-card--glass {
+    background: rgba(31, 41, 55, 0.9);
+    border-color: rgba(75, 85, 99, 0.3);
+  }
+  
+  .ui-card__title {
+    color: #f9fafb;
+  }
+  
+  .ui-card__subtitle {
+    color: #9ca3af;
+  }
+  
+  .ui-card__body {
+    color: #d1d5db;
+  }
+  
+  .ui-card__footer {
+    border-top-color: #374151;
+  }
+}
+

@@ -1,0 +1,135 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Sizes */
+.ui-badge--small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.ui-badge--medium {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.ui-badge--large {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+/* Variants */
+.ui-badge--primary {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.ui-badge--secondary {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.ui-badge--success {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.ui-badge--warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.ui-badge--danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.ui-badge--info {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* Pill */
+.ui-badge--pill {
+  border-radius: 9999px;
+}
+
+/* Dot */
+.ui-badge--dot {
+  padding-left: 0.5rem;
+}
+
+.ui-badge__dot-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ui-badge--small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+  }
+  
+  .ui-badge--medium {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+  }
+  
+  .ui-badge--large {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .ui-badge--primary {
+    background: rgba(124, 58, 237, 0.2);
+    color: #c4b5fd;
+  }
+  
+  .ui-badge--secondary {
+    background: rgba(75, 85, 99, 0.3);
+    color: #d1d5db;
+  }
+  
+  .ui-badge--success {
+    background: rgba(5, 150, 105, 0.2);
+    color: #6ee7b7;
+  }
+  
+  .ui-badge--warning {
+    background: rgba(217, 119, 6, 0.2);
+    color: #fcd34d;
+  }
+  
+  .ui-badge--danger {
+    background: rgba(220, 38, 38, 0.2);
+    color: #fca5a5;
+  }
+  
+  .ui-badge--info {
+    background: rgba(37, 99, 235, 0.2);
+    color: #93c5fd;
+  }
+}
+

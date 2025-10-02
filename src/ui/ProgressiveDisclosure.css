@@ -1,0 +1,257 @@
+/* Progressive Disclosure */
+.progressive-disclosure {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progressive-disclosure--default {
+  border: 1px solid #e5e7eb;
+}
+
+.progressive-disclosure--card {
+  border: 1px solid #e5e7eb;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progressive-disclosure--minimal {
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+}
+
+.progressive-disclosure__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  transition: background 0.2s ease;
+}
+
+.progressive-disclosure__trigger:hover {
+  background: #f9fafb;
+}
+
+.progressive-disclosure__icon {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+}
+
+.progressive-disclosure__summary {
+  flex: 1;
+}
+
+.progressive-disclosure__chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: #6b7280;
+}
+
+.progressive-disclosure__trigger.open .progressive-disclosure__chevron {
+  transform: rotate(180deg);
+}
+
+.progressive-disclosure__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.progressive-disclosure__content.open {
+  max-height: 1000px;
+}
+
+.progressive-disclosure__inner {
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Collapsible Section */
+.collapsible-section {
+  margin-bottom: 1rem;
+}
+
+.collapsible-section__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collapsible-section__header:hover {
+  background: #f3f4f6;
+}
+
+.collapsible-section__header.open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.collapsible-section__title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.collapsible-section__badge {
+  padding: 0.25rem 0.75rem;
+  background: #667eea;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.collapsible-section__chevron {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: #6b7280;
+}
+
+.collapsible-section__header.open .collapsible-section__chevron {
+  transform: rotate(180deg);
+}
+
+.collapsible-section__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.collapsible-section__content.open {
+  max-height: 2000px;
+  padding: 1rem;
+}
+
+/* Show More */
+.show-more {
+  position: relative;
+}
+
+.show-more__content {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.show-more__content.expanded {
+  overflow: visible;
+}
+
+.show-more__fade {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, white);
+  pointer-events: none;
+}
+
+.show-more__button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #667eea;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.show-more__button:hover {
+  background: #f9fafb;
+  border-color: #667eea;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .progressive-disclosure--default,
+  .progressive-disclosure--card {
+    border-color: #374151;
+    background: #1f2937;
+  }
+  
+  .progressive-disclosure__trigger {
+    background: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .progressive-disclosure__trigger:hover {
+    background: #374151;
+  }
+  
+  .progressive-disclosure__inner {
+    border-top-color: #374151;
+  }
+  
+  .collapsible-section__header {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+  
+  .collapsible-section__header:hover {
+    background: #374151;
+  }
+  
+  .collapsible-section__title {
+    color: #f9fafb;
+  }
+  
+  .collapsible-section__content {
+    border-color: #374151;
+    background: #1f2937;
+  }
+  
+  .show-more__fade {
+    background: linear-gradient(to bottom, transparent, #111827);
+  }
+  
+  .show-more__button {
+    border-color: #374151;
+    color: #a78bfa;
+  }
+  
+  .show-more__button:hover {
+    background: #1f2937;
+    border-color: #7c3aed;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .progressive-disclosure__trigger,
+  .collapsible-section__header {
+    padding: 0.75rem;
+  }
+  
+  .collapsible-section__title {
+    font-size: 1rem;
+  }
+}
+
