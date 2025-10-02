@@ -99,7 +99,6 @@ export default function WebRTCDemo() {
   const [currentMode, setCurrentMode] = useState(webRTCSystem.getCurrentMode())
   const [previousMode, setPreviousMode] = useState(webRTCSystem.getPreviousMode())
   const [modeHistory, setModeHistory] = useState(webRTCSystem.getModeHistory())
-  const [fallbackStats, setFallbackStats] = useState(webRTCSystem.getFallbackStats())
   const [modeDistribution, setModeDistribution] = useState(webRTCSystem.getModeDistribution())
   const [fallbackConfig, setFallbackConfig] = useState(webRTCSystem.getFallbackConfig())
   const [manualOverrides, setManualOverrides] = useState(webRTCSystem.getManualOverrides())
