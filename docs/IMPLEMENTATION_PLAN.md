@@ -596,8 +596,6 @@ Multiplayer System:
 ### **6.1 Offline-First Data Strategy**
 
 ```
-
-
 Offline Data System:
 ├── IndexedDB (offline game state, pet memories)
 ├── Service Worker Cache (assets, levels, audio)
